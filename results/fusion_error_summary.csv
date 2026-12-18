@@ -1,0 +1,7 @@
+true_label,predicted_label,count
+glass_break,normal,97
+fire_smoke,normal,63
+normal,fire_smoke,31
+glass_break,fire_smoke,18
+fire_smoke,glass_break,12
+normal,glass_break,11

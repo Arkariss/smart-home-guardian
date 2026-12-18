@@ -1,0 +1,46 @@
+{
+  "SEED": 42,
+  "FAST_MODE": true,
+  "DFIRE_COUNTS": {
+    "train": 3000,
+    "val": 500,
+    "test": 500
+  },
+  "FAST_DFIRE_COUNTS": {
+    "train": 800,
+    "val": 200,
+    "test": 200
+  },
+  "YOLO_EPOCHS": 8,
+  "YOLO_IMAGE_SIZE": 416,
+  "AUDIO_EPOCHS": 8,
+  "modality_dropout": 0.1,
+  "false_trigger_rate": 0.1,
+  "N_SCENARIOS": {
+    "train": 500,
+    "val": 600,
+    "test": 900
+  },
+  "ROBUSTNESS_LEVELS": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.05,
+      0.05
+    ],
+    [
+      0.1,
+      0.1
+    ],
+    [
+      0.2,
+      0.2
+    ],
+    [
+      0.3,
+      0.3
+    ]
+  ]
+}

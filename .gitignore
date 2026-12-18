@@ -1,0 +1,26 @@
+# Virtual environments and Python caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datasets, weights and generated media (download/recreate via notebooks)
+data/
+*.pt
+models/*.pkl
+models/*.joblib
+demo/*.mp4
+
+# Heavy or transient notebook/app outputs
+results/yolo_runs/
+results/yolo_validation/
+results/_run_tmp/
+results/sensor_probabilities*.csv
+results/scenarios_*.csv
+results/streamlit.log
+results/streamlit.err
+results/streamlit.pid
+results/streamlit_process.json
+results/active_video.json
+.streamlit/

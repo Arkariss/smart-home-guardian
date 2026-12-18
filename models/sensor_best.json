@@ -1,0 +1,20 @@
+{
+  "model_type": "random_forest",
+  "model_path": "sensor_random_forest.joblib",
+  "features": [
+    "Temperature[C]",
+    "Humidity[%]",
+    "TVOC[ppb]",
+    "eCO2[ppm]",
+    "Raw H2",
+    "Raw Ethanol",
+    "Pressure[hPa]",
+    "PM1.0",
+    "PM2.5",
+    "NC0.5",
+    "NC1.0",
+    "NC2.5",
+    "CNT"
+  ],
+  "selection_metric": "validation macro-F1"
+}

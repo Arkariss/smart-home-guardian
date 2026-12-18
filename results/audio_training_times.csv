@@ -1,0 +1,3 @@
+model,val_macro_f1,train_seconds,path
+mfcc_svm,0.7747420294590106,0.14242099993862212,audio_svm.joblib
+logmel_cnn,0.5489415631992712,7.285310900071636,audio_cnn.pt

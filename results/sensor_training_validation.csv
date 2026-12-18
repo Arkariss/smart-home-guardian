@@ -1,0 +1,3 @@
+model,val_macro_f1,path
+random_forest,0.999693692555389,E:\OPENCODE\smartHOMEguardian\models\sensor_random_forest.joblib
+gradient_boosting,0.4230928491798057,E:\OPENCODE\smartHOMEguardian\models\sensor_gradient_boosting.joblib

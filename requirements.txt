@@ -1,0 +1,35 @@
+# Core numerical and data tools
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+matplotlib==3.9.3
+seaborn==0.13.2
+Pillow==11.0.0
+PyYAML==6.0.2
+requests==2.32.3
+tqdm==4.67.1
+joblib==1.4.2
+
+# Local AI (for Windows CUDA, install the three torch packages first with:
+# python -m pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124)
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+ultralytics==8.3.40
+scikit-learn==1.5.2
+librosa==0.10.2.post1
+soundfile==0.12.1
+
+# Video and application
+opencv-python==4.10.0.84
+streamlit==1.41.1
+pyarrow==17.0.0
+ffmpeg-python==0.2.0
+imageio-ffmpeg==0.5.1
+
+# Data and notebook execution
+kagglehub==0.3.6
+pyngrok==7.2.3
+jupyterlab==4.3.4
+nbconvert==7.16.4
+ipykernel==6.29.5

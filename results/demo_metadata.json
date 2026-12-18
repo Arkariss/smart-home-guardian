@@ -1,0 +1,51 @@
+{
+  "video": "E:\\OPENCODE\\smartHOMEguardian\\demo\\demo_fire.mp4",
+  "source": "held-out D-Fire test + ESC-50 test + sensor test",
+  "simulated": true,
+  "demo_selection": "held-out test rows chosen for illustration by video detector score (not used for evaluation/tuning)",
+  "timing": "normal 0–4 s (4 frames ×1 s); video fire 4–12 s (4 frames ×2 s); audio/sensor confirmation 8–12 s",
+  "video_samples": [
+    {
+      "sample_id": "video_test_00003",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\WEB09774.jpg",
+      "phase": "normal_0_4s"
+    },
+    {
+      "sample_id": "video_test_00006",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\WEB09508.jpg",
+      "phase": "normal_0_4s"
+    },
+    {
+      "sample_id": "video_test_00008",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\AoF07344.jpg",
+      "phase": "normal_0_4s"
+    },
+    {
+      "sample_id": "video_test_00010",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\WEB10185.jpg",
+      "phase": "normal_0_4s"
+    },
+    {
+      "sample_id": "video_test_00097",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\AoF07960.jpg",
+      "phase": "fire_4_12s"
+    },
+    {
+      "sample_id": "video_test_00186",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\WEB10755.jpg",
+      "phase": "fire_4_12s"
+    },
+    {
+      "sample_id": "video_test_00064",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\PublicDataset01280.jpg",
+      "phase": "fire_4_12s"
+    },
+    {
+      "sample_id": "video_test_00202",
+      "path": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\dfire_kaggle\\data\\test\\images\\WEB11313.jpg",
+      "phase": "fire_4_12s"
+    }
+  ],
+  "normal_audio": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\ESC-50\\audio\\5-117773-A-16.wav",
+  "fire_audio": "E:\\OPENCODE\\smartHOMEguardian\\data\\raw\\ESC-50\\audio\\5-117118-A-42.wav"
+}

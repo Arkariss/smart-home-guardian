@@ -1,0 +1,12 @@
+{
+  "model_type": "mfcc_svm",
+  "model_path": "audio_svm.joblib",
+  "selection_metric": "best validation macro-F1",
+  "sample_rate": 22050,
+  "duration": 2.0,
+  "classes": [
+    "normal",
+    "fire_smoke",
+    "glass_break"
+  ]
+}

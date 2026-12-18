@@ -1,0 +1,2 @@
+model,threshold,accuracy,macro_f1,false_alarm_rate,precision_normal,recall_normal,f1_normal,support_normal,precision_fire_smoke,recall_fire_smoke,f1_fire_smoke,support_fire_smoke
+yolov8n,0.5,0.625,0.5943204868154158,0.0,0.5454545454545454,1.0,0.7058823529411765,90,1.0,0.3181818181818182,0.4827586206896552,110

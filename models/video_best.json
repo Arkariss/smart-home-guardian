@@ -1,0 +1,6 @@
+{
+  "model": "yolov8n",
+  "selection_metric": "validation mAP50",
+  "val_mAP50": 0.4217789654555908,
+  "imgsz": 416
+}

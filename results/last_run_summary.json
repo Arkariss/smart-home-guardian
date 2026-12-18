@@ -1,0 +1,41 @@
+{
+  "video": "E:\\OPENCODE\\smartHOMEguardian\\demo\\demo_fire.mp4",
+  "frames_processed": 20,
+  "duration_seconds": 12.0,
+  "stopped": false,
+  "alert_count": 2,
+  "events": [
+    {
+      "timestamp": 5.4,
+      "from": "NORMAL",
+      "to": "WARNING",
+      "event": "fire_smoke",
+      "fused_fire": 0.4582
+    },
+    {
+      "timestamp": 8.4,
+      "from": "WARNING",
+      "to": "CRITICAL",
+      "event": "fire_smoke",
+      "fused_fire": 0.9329
+    }
+  ],
+  "sound_events": [
+    {
+      "timestamp": 5.4,
+      "sound": "warning"
+    },
+    {
+      "timestamp": 8.4,
+      "sound": "critical"
+    }
+  ],
+  "output_path": "E:\\OPENCODE\\smartHOMEguardian\\results\\demo_output.mp4",
+  "audio_available": true,
+  "audio_error": null,
+  "sensor_available": true,
+  "sensor_error": null,
+  "mux_error": null,
+  "selected_audio_model": "mfcc_svm",
+  "selected_sensor_model": "random_forest"
+}
