@@ -4,6 +4,12 @@
 
 Главное демо работает даже при отсутствии подтверждений: **превышение video threshold вызывает WARNING и warning-beep**. Подтверждение аудио или датчиками повышает состояние до **CRITICAL** с более громкой сиреной. Внешние AI API, Whisper и LLM не используются.
 
+## Презентация и отчёт (English)
+
+- **Pitch deck (15 slides):** [`presentation/Smart_Home_Guardian_Pitch_EN.pptx`](presentation/Smart_Home_Guardian_Pitch_EN.pptx) · [`PDF`](presentation/Smart_Home_Guardian_Pitch_EN.pdf) · [`speaker notes`](presentation/SPEAKER_NOTES_EN.md)
+- **Project report (15 pages):** [`report/Smart_Home_Guardian_Report_EN.pdf`](report/Smart_Home_Guardian_Report_EN.pdf) · [`Markdown`](report/REPORT_EN.md)
+- **Rebuild:** `python presentation/build_assets.py && python presentation/build_pitch_deck.py` and `python report/build_report.py`
+
 ## Проблема и ценность
 
 Одиночный детектор дыма или камера реагируют на пар, готовку, туман, телевизор и другие помехи. Проект исследует, может ли позднее объединение независимых сигналов снизить ложные тревоги и при этом сохранить раннее предупреждение. Это учебный прототип, а не сертифицированная пожарная сигнализация.

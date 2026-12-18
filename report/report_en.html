@@ -1,0 +1,690 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Smart Home Guardian — English Report</title><style>
+* { box-sizing: border-box; }
+html { background: #F7F4EE; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', sans-serif; color: #1D2939; font-size: 9.9pt;
+  line-height: 1.56; background: #F7F4EE; -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.glance {
+  background: #101828; color: #F8FAFC; border-radius: 3.2mm;
+  padding: 5mm 6mm 5.2mm; margin: 0 0 7mm;
+}
+.glance-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  color: #FFB454; font-size: 7pt; font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; border-bottom: 0.25mm solid #2C3B50; padding-bottom: 3mm;
+}
+.glance-head span { color: #8194AE; font-weight: 600; letter-spacing: .04em; text-transform: none; font-size: 7.4pt; }
+.glance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding-top: 4mm; }
+.glance .kpi { padding-right: 4mm; }
+.glance .kpi + .kpi { border-left: 0.25mm solid #2C3B50; padding-left: 4mm; }
+.glance .v { font-family: 'Bahnschrift', sans-serif; font-weight: 700; font-size: 22pt; line-height: 1; color: #FF7A4D; letter-spacing: -0.01em; }
+.glance .kpi:nth-child(2) .v { color: #FFB454; }
+.glance .kpi:nth-child(3) .v { color: #3DDC97; }
+.glance .kpi:nth-child(4) .v { color: #8FB7FF; }
+.glance .k { margin-top: 2mm; font-size: 6.8pt; font-weight: 700; letter-spacing: .09em; color: #AFC0D6; text-transform: uppercase; line-height: 1.35; }
+
+h1 {
+  display: flex; align-items: baseline; gap: 3.2mm;
+  font-family: Georgia, 'Times New Roman', serif; font-weight: 700;
+  font-size: 21pt; line-height: 1.14; letter-spacing: -0.015em;
+  color: #101828; margin: 9.5mm 0 3.6mm; padding-top: 3.2mm;
+  border-top: 0.35mm solid #DED8CC; break-after: avoid; page-break-after: avoid;
+}
+h1:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+h1 .secnum {
+  font-family: 'Bahnschrift', sans-serif; font-size: 9.2pt; font-weight: 700;
+  color: #E8552D; letter-spacing: .08em; flex: 0 0 auto;
+}
+h3 {
+  font-family: 'Bahnschrift', 'Segoe UI', sans-serif; font-size: 11.2pt;
+  font-weight: 700; color: #101828; margin: 6mm 0 1.8mm; letter-spacing: .005em;
+  break-after: avoid; page-break-after: avoid;
+}
+p { margin: 0 0 3.1mm; orphans: 3; widows: 3; text-align: left; }
+strong { font-weight: 700; color: #101828; }
+em { font-style: italic; }
+ul, ol { margin: 1.5mm 0 3.6mm; padding-left: 5.6mm; }
+li { margin-bottom: 1.4mm; padding-left: 0.8mm; }
+li::marker { color: #E8552D; font-weight: 700; }
+blockquote {
+  margin: 4.5mm 0 5mm; padding: 4.2mm 5.4mm 3.6mm 5.8mm;
+  background: #FFF2E9; border-left: 1.3mm solid #E8552D; border-radius: 0 2mm 2mm 0;
+  font-family: Georgia, serif; font-size: 10.8pt; line-height: 1.5; color: #3A2418;
+  break-inside: avoid; page-break-inside: avoid;
+}
+blockquote p { margin: 0; }
+blockquote strong { font-family: 'Segoe UI', sans-serif; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; color: #B23A17; }
+table {
+  width: 100%; border-collapse: collapse; margin: 3.5mm 0 5mm;
+  font-size: 8.15pt; line-height: 1.38; break-inside: avoid; page-break-inside: avoid;
+}
+thead { display: table-header-group; }
+th {
+  text-align: left; background: #EFE8DC; color: #344054; font-weight: 700;
+  font-size: 7.15pt; letter-spacing: .055em; text-transform: uppercase;
+  padding: 2.2mm 2.4mm; border-top: 0.3mm solid #B8AE9F; border-bottom: 0.35mm solid #B8AE9F;
+  vertical-align: bottom;
+}
+td { padding: 2.15mm 2.4mm; border-bottom: 0.22mm solid #E1DBCF; vertical-align: top; color: #1D2939; }
+tbody tr:nth-child(even) td { background: #FBF9F4; }
+tbody tr:last-child td { border-bottom: 0.35mm solid #B8AE9F; }
+figure {
+  margin: 4.5mm auto 5.5mm; text-align: center;
+  break-inside: avoid; page-break-inside: avoid;
+}
+figure img {
+  display: block; margin: 0 auto; height: auto;
+  border: 0.25mm solid #E3DCCF; border-radius: 2.2mm; background: #FFFFFF;
+}
+figcaption {
+  margin: 2.2mm auto 0; max-width: 94%; color: #667085;
+  font-size: 7.9pt; line-height: 1.42; text-align: center;
+}
+.fig-100 img { width: 100%; }
+.fig-94 img { width: 94%; }
+.fig-92 img { width: 92%; }
+.fig-88 img { width: 88%; }
+.fig-70 img { width: 70%; }
+.fig-68 img { width: 68%; }
+.fig-62 img { width: 62%; }
+code {
+  font-family: Consolas, 'Courier New', monospace; font-size: 8.6pt;
+  background: #ECE5D8; color: #3A2A1E; padding: 0.3mm 1.2mm; border-radius: 1mm;
+}
+pre {
+  background: #101828; color: #E6EDF7; border-radius: 2.6mm; padding: 4mm 5mm;
+  margin: 3.5mm 0 4.5mm; break-inside: avoid; page-break-inside: avoid;
+}
+pre code { background: transparent; color: inherit; padding: 0; font-size: 8.4pt; line-height: 1.5; }
+hr { border: none; border-top: 0.3mm solid #DED8CC; margin: 6mm 0; }
+.pagebreak { break-before: page; page-break-before: always; height: 0; margin: 0; padding: 0; }
+</style></head><body>
+<div class="glance">
+  <div class="glance-head">The project at a glance <span>Measured on held-out test data · FAST_MODE · seed 42</span></div>
+  <div class="glance-grid">
+    <div class="kpi"><div class="v">0.742</div><div class="k">Three-class macro-F1 · 900 scenarios</div></div>
+    <div class="kpi"><div class="v">+7.0 pts</div><div class="k">Over the best single modality</div></div>
+    <div class="kpi"><div class="v">0.932</div><div class="k">Fire-vs-rest ROC-AUC · fusion</div></div>
+    <div class="kpi"><div class="v">0</div><div class="k">External AI APIs · LLMs · STT</div></div>
+  </div>
+</div>
+<main class="doc"><h1><span class="secnum">00</span><span>Executive summary</span></h1>
+<p>Most homes already have ears and eyes. A smoke detector listens for smoke particles, a camera watches the kitchen, a microphone picks up the room, and a hub logs temperature and air quality. What they do not have is a way to compare notes. Each device raises its own alarm, on its own threshold, with its own blind spot. A camera can see smoke but cannot hear glass break. A smoke sensor can smell a fire but has no idea that a window just shattered. An audio monitor can recognise both, but it also hears the television, the vacuum cleaner and the door.</p>
+<p><strong>Smart Home Guardian</strong> is a local multimodal safety layer that combines those three independent senses — video, non-speech audio and IoT sensor readings — into one three-class decision: <code>normal</code>, <code>fire_smoke</code> or <code>glass_break</code>. It runs entirely on the local machine. There is no cloud call, no external AI API, no large language model and no speech-to-text. We trained six models, compared two approaches per modality, and let validation data — never test data — choose the winner. A small late-fusion classifier then learns how much to trust each sense for each class.</p>
+<p>The measured result is encouraging and deliberately modest. On 900 held-out fusion scenarios, logistic late fusion reached <strong>0.742 accuracy and 0.742 macro-F1</strong>, compared with <strong>0.673</strong> for the best single modality (audio) and <strong>0.376</strong> for a naive average of the same three probability vectors. That is a <strong>+7.0 point macro-F1 gain over the best single sense</strong> and a <strong>+36.6 point gain over averaging</strong>. The gain is not cosmetic: averaging never detected glass break at all (recall 0.000), because two of the three senses always vote &quot;normal&quot; on glass. The learned combiner recovered <strong>0.609 glass-break recall</strong> while also improving fire/smoke recall to <strong>0.765</strong>. For fire-versus-rest ranking, fusion reached <strong>AUC 0.932 and average precision 0.899</strong>, against 0.823 / 0.782 for the best single modality.</p>
+<p>We also measured where the system fails. At 10% simulated modality dropout and false triggers, false-alarm rate was <strong>14.6%</strong>. When that noise rose to 30%, macro-F1 fell from 0.858 at the clean operating point to <strong>0.431</strong>, and false alarms rose to <strong>80.8%</strong> of normal scenarios. The confusion matrix shows that 63 of 319 fire scenarios were predicted as normal — the most dangerous error — and 97 of 294 glass-break scenarios were missed. These are not footnotes. They define the next phase of work.</p>
+<p>This report describes a working prototype, not a certified safety device. The fusion testbed uses real held-out rows from three independent datasets, but their alignment into &quot;incidents&quot; is simulated; the three datasets were never recorded together. Training ran in a documented <code>FAST_MODE</code> (800 D-Fire images, 8 epochs, 416 px). Some data licences — notably ESC-50's non-commercial terms — must be resolved before any commercial launch. The final section lays out a pilot plan for three installer partners and 50–100 homes to test the things a prototype cannot: real false-alarm tolerance, field drift and willingness to pay.</p>
+<blockquote>
+<p><strong>The bet in one sentence.</strong> A home does not need a smarter single sensor; it needs a local referee that knows which sense to believe, says so with a probability, and never sends the living room to the cloud.</p>
+</blockquote>
+<h1><span class="secnum">01</span><span>The problem: three senses, three blind spots</span></h1>
+<p>The home-safety market has a strange gap in the middle. Sensors are cheap and plentiful, cameras are already installed for security or baby monitoring, and smart speakers have microphones. Yet the alarm logic is still single-sense. A smoke alarm does not know that the camera also sees smoke. A camera analytics package does not know that the microphone just heard a siren. A sensor hub does not know that a window broke.</p>
+<p>Each modality is useful precisely because it fails differently:</p>
+<ul>
+<li><strong>Video</strong> sees flame and smoke, including a fire that has not yet reached a smoke sensor. But a camera cannot see gas, cannot hear glass, and can be fooled by steam, fog, dust or an orange sunset.</li>
+<li><strong>Audio</strong> hears crackling fire, alarms, sirens and breaking glass in the dark, around corners, and outside the camera's field of view. It is also the only one of our three modalities with any signal for glass break. But it hears televisions, vacuum cleaners, dogs and door knocks, and it says nothing about smoke concentration.</li>
+<li><strong>IoT sensors</strong> read the physical environment: temperature, humidity, TVOC, eCO2, raw H2 and ethanol, pressure, particulate matter and particle counts. A strong sensor model is excellent at its own binary task. It is also blind to glass break, sensitive to calibration and drift, and unable to tell a burnt toast from a real fire on its own.</li>
+</ul>
+<p>We did not assume this hierarchy; we measured it on the same held-out scenarios used for fusion. In the three-class test, video alone scored <strong>0.298 macro-F1</strong> and audio alone <strong>0.673</strong>, while sensors alone scored <strong>0.444</strong>. Both video and sensors had <strong>0.000 glass-break recall</strong> — not because their models were weak, but because neither dataset contains a glass-break class. The gap is structural.</p>
+<blockquote>
+<p>A late alarm and a false alarm are both expensive. One costs safety; the other costs trust. A useful system has to navigate the trade-off deliberately, not hide it behind a single accuracy number.</p>
+</blockquote>
+<h1><span class="secnum">02</span><span>The solution: one local guardian</span></h1>
+<p>Smart Home Guardian treats the three modalities as witnesses, not competitors. Each witness produces the same small contract: a three-element probability vector for <code>normal</code>, <code>fire_smoke</code> and <code>glass_break</code>. Late fusion takes the nine numbers and returns three calibrated-by-softmax class scores. The application uses a logistic-regression combiner; if a modality is missing, it falls back to the average of whichever vectors are available.</p>
+<p>The product behaviour is intentionally simple enough to explain in one breath:</p>
+<ol>
+<li><strong>NORMAL</strong> — nothing actionable; the interface stays quiet.</li>
+<li><strong>WARNING</strong> — video sees fire or smoke, but no other sense has confirmed it yet. The system emits a warning beep. It does not wait to react, and it does not yet scream.</li>
+<li><strong>CRITICAL</strong> — audio or sensors confirm the fire, or audio detects glass break. The system escalates to a siren and records the event.</li>
+</ol>
+<p>This state machine is the practical answer to the &quot;early warning vs false alarm&quot; trade-off. A video-only fire is worth a warning; it is not worth waking the street. A second sense moves the decision from &quot;look&quot; to &quot;act&quot;.</p>
+<p>Every run produces evidence, not just a score. The pipeline annotates each processed frame with bounding boxes, the current state and the fused fire probability, muxes a generated warning beep and siren into the soundtrack, and writes an <strong>H.264/AAC MP4</strong>. The Streamlit application shows the live alert banner, the annotated frame, per-modality scores, an event log and the saved video. A user can also run the same pipeline headlessly from a notebook or script.</p>
+<figure class="fig-68"><img src="../presentation/assets/app_full.png" alt="The Streamlit prototype during a real run on the demo clip. The banner is CRITICAL; the annotated frame shows the detected smoke region and the fused fire score of 0.99."><figcaption>The Streamlit prototype during a real run on the demo clip. The banner is CRITICAL; the annotated frame shows the detected smoke region and the fused fire score of 0.99.</figcaption></figure>
+<p>Two choices matter more than any single model. First, the interface and the evaluation call the <strong>same <code>src/</code> pipeline</strong>; there is no silent train/serve divergence. Second, the whole path is local: no external AI API, no LLM, no speech-to-text, no cloud dependency. The microphone is a sensor, not a transcript.</p>
+<h1><span class="secnum">03</span><span>Who it is for, and how it could make money</span></h1>
+<p>The first customer is not a smart-home enthusiast. It is the <strong>connected family</strong> — often an adult aged 30–55 who already owns a camera or a smart speaker and worries about an older relative living alone. That household does not want another gadget on the wall; it wants fewer blind spots and fewer nuisance alerts. This is the beachhead because the installation cost is near zero: the software uses cameras, microphones and sensors that are already there.</p>
+<p>The expansion market is <strong>landlords and small multi-family properties</strong>, where retrofit safety monitoring is cheaper than rewiring or replacing hardware across every unit. The channel is <strong>security installers and smart-home OEMs</strong> who can embed the fusion layer into their own products under a licence. Software-only retrofit is the wedge; the same core runs on an edge device, so cloud costs are optional rather than built into the unit economics.</p>
+<table>
+<thead>
+<tr>
+  <th>Offer</th>
+  <th>Price</th>
+  <th>What it includes</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Guardian Core</td>
+  <td>Free</td>
+  <td>Single local stream, three-class alerts, community edition</td>
+  <td>Acquisition and feedback loop</td>
+</tr>
+<tr>
+  <td>Guardian Pro</td>
+  <td>$9 / home / month*</td>
+  <td>Multi-camera support, health checks, encrypted backup, family notifications</td>
+  <td>Consumer subscription hypothesis</td>
+</tr>
+<tr>
+  <td>Guardian Properties</td>
+  <td>$3 / unit / month*</td>
+  <td>Fleet dashboard, audit log, installer integrations</td>
+  <td>B2B subscription hypothesis</td>
+</tr>
+<tr>
+  <td>OEM / SDK licence</td>
+  <td>Annual per device*</td>
+  <td>Embedded late-fusion layer and evidence API</td>
+  <td>Licensing hypothesis</td>
+</tr>
+</tbody>
+</table>
+<p>* All prices are <strong>hypotheses to test in pilots</strong>, not observed revenue or validated willingness to pay. No market-size estimates are claimed in this report.</p>
+<p>The go-to-market plan is correspondingly concrete: recruit <strong>three installer pilots</strong>, instrument <strong>50–100 homes</strong>, measure false alarms per week, detection latency, drift and support cost, then decide whether to pursue a subscription or an OEM channel first. Two honest caveats belong on this page. Commercial launch requires replacing or licensing the non-commercial ESC-50 audio data and clarifying the sensor dataset's terms. And a safety product cannot be sold on a 900-scenario simulation alone; the pilot is where the business case is earned.</p>
+<h1><span class="secnum">04</span><span>Data: three independent views, one rule</span></h1>
+<p>We used three public datasets, one per modality. They share no samples and were never recorded together. That is the core scientific limitation of the project and also the reason the fusion protocol had to be designed carefully.</p>
+<table>
+<thead>
+<tr>
+  <th>Modality</th>
+  <th>Source</th>
+  <th>Full dataset</th>
+  <th>Working set in this run</th>
+  <th>Test split</th>
+  <th>Licence notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Video</td>
+  <td>D-Fire</td>
+  <td>3,000 / 500 / 500 images (train / val / test)</td>
+  <td>800 / 200 / 200 images</td>
+  <td>200 images</td>
+  <td>Core annotations CC0; upstream sources vary</td>
+</tr>
+<tr>
+  <td>Audio</td>
+  <td>ESC-50</td>
+  <td>2,000 environmental clips, 50 categories</td>
+  <td>560 clips from 14 categories</td>
+  <td>112 clips</td>
+  <td>CC BY-NC 3.0 — non-commercial</td>
+</tr>
+<tr>
+  <td>Sensors</td>
+  <td>Smoke Detection IoT</td>
+  <td>62,630 rows, 13 numeric channels</td>
+  <td>62,630 rows, chronological blocks</td>
+  <td>12,527 rows</td>
+  <td>Licence not stated — must be cleared</td>
+</tr>
+</tbody>
+</table>
+<h3>D-Fire (video)</h3>
+<p>D-Fire contains fire and smoke detection images with bounding boxes, including hard negatives such as fog, clouds and sunset. We used the fixed 3,000 / 500 / 500 manifest from the Kaggle repack described in the repository, then trained on the documented FAST subset of 800 / 200 / 200. Image paths were checked to be disjoint across splits. The full manifest has 1,643 fire/smoke and 1,357 normal training images; the test manifest has 276 fire/smoke and 224 normal images. In this run the detector was fine-tuned for 8 epochs at 416 px.</p>
+<h3>ESC-50 (non-speech audio)</h3>
+<p>ESC-50 is an environmental sound benchmark, not a speech corpus. We selected folds 1–3 for training, fold 4 for validation and fold 5 for test, yielding 336 / 112 / 112 clips. Fourteen categories were mapped into our three classes: <code>fire_smoke</code> = crackling fire, siren, clock alarm; <code>glass_break</code> = glass breaking; <code>normal</code> = ten household categories. The resulting pool is 400 normal, 120 fire/alarm and 40 glass clips (test: 80 / 24 / 8). Each clip is loaded as a 2-second, 22,050 Hz mono window. There is no speech and no transcription.</p>
+<h3>Smoke Detection IoT (sensors)</h3>
+<p>The sensor dataset has 62,630 rows with 13 channels: temperature, humidity, TVOC, eCO2, raw H2, raw ethanol, pressure, PM1.0, PM2.5 and four particle-count columns (NC0.5, NC1.0, NC2.5, CNT). The target is the binary <code>Fire Alarm</code> flag. Rows are sorted by UTC and split into contiguous 60% / 20% / 20% blocks — no random shuffling. The global chronological validation block turned out to be single-class, which would have made macro-F1 undefined. We documented a fallback: contiguous 60 / 20 / 20 blocks <em>within each class</em>, preserving time order. The resulting splits are 37,577 / 12,526 / 12,527 rows; the test block contains 8,952 fire and 3,575 normal rows.</p>
+<blockquote>
+<p><strong>Test is sacred.</strong> No split was used for training, early stopping, model selection, meta-training or tuning noise levels. The test set was read once for the final report. Seed 42 fixes scenario generation.</p>
+</blockquote>
+<p>The repository also supports an optional <code>data/external_test/</code> folder for fresh uploads; when it is empty, the pipeline does not break. We did not invent accuracy labels for unlabeled user files.</p>
+<h1><span class="secnum">05</span><span>System architecture: one pipeline, three callers</span></h1>
+<p>The architecture is modular because the modalities are genuinely different. It is unified because a safety decision cannot have three separate definitions of &quot;fire&quot;.</p>
+<table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>Video lane</th>
+  <th>Audio lane</th>
+  <th>Sensor lane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Input</td>
+  <td>Frames from a clip or camera</td>
+  <td>2-second non-speech windows</td>
+  <td>13-channel time series</td>
+</tr>
+<tr>
+  <td>Model</td>
+  <td>Fine-tuned YOLOv8n</td>
+  <td>40 MFCC + RBF SVM</td>
+  <td>Class-weighted Random Forest</td>
+</tr>
+<tr>
+  <td>Output contract</td>
+  <td><code>[p_normal, p_fire, 0]</code></td>
+  <td><code>[p_normal, p_fire, p_glass]</code></td>
+  <td><code>[p_normal, p_fire, 0]</code></td>
+</tr>
+<tr>
+  <td>Failure mode</td>
+  <td>Steam, fog, low light</td>
+  <td>TV, alarms, household knocks</td>
+  <td>Drift, calibration, no glass signal</td>
+</tr>
+</tbody>
+</table>
+<p>The modality engines feed a <strong>late-fusion</strong> block: nine probabilities in, three class scores out. A logistic-regression model trained only on the 600 validation scenarios combines them. If a modality is unavailable at inference time, the pipeline falls back to the arithmetic mean of the available vectors. On top of fusion sit decision thresholds, temporal smoothing (mean fire score over a short window), the NORMAL → WARNING → CRITICAL state machine, alert sound generation and an annotated H.264/AAC evidence file.</p>
+<p>The same <code>src/</code> package powers the training/evaluation notebooks, the headless pipeline and the Streamlit interface. This matters for honesty: the numbers in this report were produced by the same prediction functions that the demo runs. The boundary at the bottom of the diagram is equally deliberate: <strong>0 external AI APIs, 0 LLMs, 0 speech-to-text, 0 cloud calls</strong>.</p>
+<h1><span class="secnum">06</span><span>Models and methodology: six models, validation decides</span></h1>
+<p>We trained or fine-tuned six models — two per modality — and compared them under a fixed rule. Video candidates were ranked by validation mAP50; audio and sensor candidates by validation macro-F1. The test column was opened only after the winner was locked.</p>
+<table>
+<thead>
+<tr>
+  <th>Modality</th>
+  <th>Candidate A</th>
+  <th>Candidate B</th>
+  <th>Selection metric</th>
+  <th>Winner</th>
+  <th>Val</th>
+  <th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Video</td>
+  <td>YOLOv8n (batch 16)</td>
+  <td>YOLOv8s (batch 8)</td>
+  <td>val mAP50</td>
+  <td><strong>YOLOv8n</strong></td>
+  <td>0.422</td>
+  <td>0.400</td>
+</tr>
+<tr>
+  <td>Audio</td>
+  <td>40 MFCC + RBF SVM</td>
+  <td>Log-mel 64 + 3-block CNN</td>
+  <td>val macro-F1</td>
+  <td><strong>MFCC + SVM</strong></td>
+  <td>0.704</td>
+  <td>0.760</td>
+</tr>
+<tr>
+  <td>Sensors</td>
+  <td>Random Forest</td>
+  <td>Gradient Boosting</td>
+  <td>val macro-F1</td>
+  <td><strong>Random Forest</strong></td>
+  <td>1.000</td>
+  <td>0.899</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig-100"><img src="../presentation/assets/chart_model_comparison.png" alt="Validation and test scores for all six models. Validation chooses the winner; test is reported once."><figcaption>Validation and test scores for all six models. Validation chooses the winner; test is reported once.</figcaption></figure>
+<p><strong>Video.</strong> Both YOLO detectors were fine-tuned on the same FAST data for 8 epochs at 416 px on an RTX 3050 Laptop GPU. YOLOv8n trained in about 401 seconds and won on validation mAP50 (0.422 vs 0.386), with 0.197 mAP50-95 and 0.466 precision / 0.420 recall. On test it reached <strong>0.400 mAP50</strong> and <strong>0.180 mAP50-95</strong>; YOLOv8s reached 0.396 mAP50. More capacity did not help at this data scale: the smaller model generalised slightly better and trained faster. For fusion, the maximum smoke/fire detection confidence becomes the fire probability; video contributes zero probability to glass break.</p>
+<p><strong>Audio.</strong> The SVM sees 40 MFCC coefficients summarised by mean and standard deviation, standardised, with an RBF kernel (<code>C=10</code>, balanced class weights). The CNN is a small three-block convolutional network over 64-band log-mel spectrograms with batch norm, max pooling, global average pooling and dropout 0.25, trained for 8 epochs. On validation, the SVM's macro-F1 was <strong>0.704</strong> against <strong>0.549</strong> for the CNN. On test, the SVM reached <strong>0.760 macro-F1</strong> and <strong>83.9% accuracy</strong>; the CNN reached 0.645 macro-F1, with fire recall of only 0.292. The SVM's test precision/recall was normal 0.878 / 0.900, fire 0.739 / 0.708 and glass 0.714 / 0.625. On a small non-speech dataset, a simple kernel model beat the CNN; the CNN's slightly lower false-alarm rate (6.25% vs 10.0%) did not compensate for the lost fire recall.</p>
+<p><strong>Sensors.</strong> Random Forest used 50 trees in FAST_MODE, balanced class weights and median imputation; Gradient Boosting used 35 trees at learning rate 0.08. Random Forest scored a near-perfect 0.9998 validation macro-F1, but test macro-F1 dropped to <strong>0.899</strong> with 91.0% accuracy. Test recall for fire was <strong>0.875</strong> and for normal 0.9997; false-alarm rate was effectively zero (0.00028). Gradient Boosting collapsed on the chronological test block: <strong>0.081 accuracy and 0.075 macro-F1</strong>, with zero fire recall and 71.7% false alarms. That collapse is a distribution-shift warning, not a tuning opportunity. We did not rescue it by leaking the test block.</p>
+<p><strong>A note on metrics.</strong> Accuracy alone would flatter a model that predicts the majority class. We report <strong>macro-F1</strong> (the unweighted mean of per-class F1), per-class precision/recall, false-alarm rate (<code>P(predicted ≠ normal | true normal)</code>), confusion matrices, and fire-versus-rest ROC-AUC / average precision. Fusion is evaluated against three single-modality baselines, all pairwise ablations and both fusion methods on the same 900 scenarios.</p>
+<h1><span class="secnum">07</span><span>Late fusion: teaching three partial answers to agree</span></h1>
+<p>Fusion is deliberately small. Each modality outputs three probabilities, so a three-modality scenario is nine numbers. Two methods were compared:</p>
+<ul>
+<li><strong>Simple average</strong> — the unweighted mean of the three vectors. It requires no training and is transparent. It also assumes every sense is equally trustworthy for every class, which is false: video and sensors can never emit a glass-break probability.</li>
+<li><strong>Logistic regression</strong> — a multinomial meta-classifier over the nine probabilities, trained <strong>only on 600 validation scenarios</strong> (<code>C=1.0</code>, <code>max_iter=2000</code>). It learns per-class weights: trust audio for glass, trust video and sensors more for fire.</li>
+</ul>
+<p>Because D-Fire, ESC-50 and the IoT dataset were never recorded together, we built a controlled fusion testbed. For each scenario, a true class is drawn, then one real held-out row per modality is drawn from the corresponding class pool <em>within the same split</em>. Video and sensors use normal rows when the true class is glass, since neither has a glass class. With probability 10%, a modality is replaced by an uninformative normal row (<code>modality_dropout</code>); with probability 10%, it is replaced by a wrong-class row (<code>false_trigger_rate</code>), simulating a TV, steam or a stray alarm. Levels were fixed in the notebook before evaluation. Scenarios are 500 train / 600 validation / 900 test; the test set contains 287 normal, 319 fire/smoke and 294 glass-break cases. Robustness curves add clean (0%), 5%, 20% and 30% noise, refitting the combiner on validation scenarios at each level.</p>
+<blockquote>
+<p><strong>Honest boundary.</strong> The rows are real and held out; the alignment is simulated. These are not synchronised recordings of real incidents. The fusion numbers test whether the combination logic works under a controlled noise model, not whether the system is field-ready.</p>
+</blockquote>
+<h1><span class="secnum">08</span><span>Results: what fusion buys, and what it costs</span></h1>
+<p>The headline finding is simple: <strong>late fusion beats every single sense, and the learned combiner beats a naive average.</strong></p>
+<figure class="fig-94"><img src="../presentation/assets/chart_fusion_lift.png" alt="Three-class test macro-F1 on 900 scenarios. The learned combiner gains 7 points over the best single modality and 36.6 points over averaging."><figcaption>Three-class test macro-F1 on 900 scenarios. The learned combiner gains 7 points over the best single modality and 36.6 points over averaging.</figcaption></figure>
+<p>Logistic fusion reached <strong>0.742 accuracy, 0.742 macro-F1 and a 0.146 false-alarm rate</strong>. The best single modality, audio, reached 0.673 macro-F1; video alone 0.298; sensors alone 0.444. Averaging all three dropped to <strong>0.376 macro-F1</strong> despite having a much lower false-alarm rate (0.010), because it almost never predicted fire (recall 0.420) and never predicted glass (0.000).</p>
+<table>
+<thead>
+<tr>
+  <th>Configuration (test, 900 scenarios)</th>
+  <th>Accuracy</th>
+  <th>Macro-F1</th>
+  <th>False-alarm rate</th>
+  <th>Recall normal</th>
+  <th>Recall fire</th>
+  <th>Recall glass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Video only (average)</td>
+  <td>0.398</td>
+  <td>0.298</td>
+  <td>0.031</td>
+  <td>0.969</td>
+  <td>0.251</td>
+  <td>0.000</td>
+</tr>
+<tr>
+  <td>Audio only (average)</td>
+  <td>0.670</td>
+  <td>0.673</td>
+  <td>0.122</td>
+  <td>0.878</td>
+  <td>0.599</td>
+  <td>0.544</td>
+</tr>
+<tr>
+  <td>Sensors only (average)</td>
+  <td>0.540</td>
+  <td>0.444</td>
+  <td>0.070</td>
+  <td>0.930</td>
+  <td>0.687</td>
+  <td>0.000</td>
+</tr>
+<tr>
+  <td>Video + audio (logistic)</td>
+  <td>0.721</td>
+  <td>0.723</td>
+  <td>0.174</td>
+  <td>0.826</td>
+  <td>0.730</td>
+  <td>0.609</td>
+</tr>
+<tr>
+  <td>Video + sensors (logistic)</td>
+  <td>0.559</td>
+  <td>0.453</td>
+  <td>0.143</td>
+  <td>0.857</td>
+  <td>0.806</td>
+  <td>0.000</td>
+</tr>
+<tr>
+  <td>Audio + sensors (logistic)</td>
+  <td>0.753</td>
+  <td>0.750</td>
+  <td>0.195</td>
+  <td>0.805</td>
+  <td>0.837</td>
+  <td>0.612</td>
+</tr>
+<tr>
+  <td>Video + audio + sensors (average)</td>
+  <td>0.464</td>
+  <td>0.376</td>
+  <td>0.010</td>
+  <td>0.990</td>
+  <td>0.420</td>
+  <td>0.000</td>
+</tr>
+<tr>
+  <td><strong>Video + audio + sensors (logistic)</strong></td>
+  <td><strong>0.742</strong></td>
+  <td><strong>0.742</strong></td>
+  <td><strong>0.146</strong></td>
+  <td><strong>0.854</strong></td>
+  <td><strong>0.765</strong></td>
+  <td><strong>0.609</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two ablations deserve attention. First, <strong>audio + sensors</strong> reaches 0.750 macro-F1 — slightly higher than the full three-modality model — while full fusion has a lower false-alarm rate (0.146 vs 0.195) and better normal recall. Video adds useful evidence for fire (full fire recall 0.765 vs 0.837 for audio+sensors, actually lower fire recall but higher fire precision and lower FAR); on this simulation, &quot;more modalities&quot; does not automatically mean a higher headline F1. Second, <strong>video + sensors</strong> never detects glass (0.000), confirming that audio is the only glass witness. These are the kinds of trade-offs an integrator must see instead of a single leaderboard row.</p>
+<p>Per-class results for the full logistic model show what the learned trust buys. Average fusion predicts normal for almost everything (normal recall 0.990) and gets glass completely wrong. Logistic fusion pays for higher recall on fire and glass with a lower normal recall (0.854) and a 14.6% false-alarm rate. Is that a good trade? For a safety product, probably yes at the WARNING stage; for a subscription product with nuisance alarms, it needs pilot calibration. The system reports both sides rather than hiding one.</p>
+<table>
+<thead>
+<tr>
+  <th>Class (full logistic fusion)</th>
+  <th>Precision</th>
+  <th>Recall</th>
+  <th>F1</th>
+  <th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Normal</td>
+  <td>0.605</td>
+  <td>0.854</td>
+  <td>0.708</td>
+  <td>287</td>
+</tr>
+<tr>
+  <td>Fire / smoke</td>
+  <td>0.833</td>
+  <td>0.765</td>
+  <td>0.797</td>
+  <td>319</td>
+</tr>
+<tr>
+  <td>Glass break</td>
+  <td>0.886</td>
+  <td>0.609</td>
+  <td>0.722</td>
+  <td>294</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig-100"><img src="../presentation/assets/chart_roc_pr.png" alt="Fire-versus-rest ROC and precision–recall curves. Logistic fusion and average fusion rank fire strongly; the difference appears in the thresholded three-class decisions."><figcaption>Fire-versus-rest ROC and precision–recall curves. Logistic fusion and average fusion rank fire strongly; the difference appears in the thresholded three-class decisions.</figcaption></figure>
+<p>The ranking curves tell a subtle story. Logistic fusion achieved <strong>AUC 0.932 / AP 0.899</strong> for fire-versus-rest; average fusion was almost identical at <strong>0.931 / 0.898</strong>. Audio was the strongest single ranker at 0.823 / 0.782, ahead of sensors (0.762 / 0.697) and video (0.706 / 0.595). Strong ranking does not imply good three-class decisions: average fusion ranks fire well but dilutes glass at the decision threshold. That is why macro-F1, per-class recall and the confusion matrix stay in the foreground.</p>
+<figure class="fig-62"><img src="../presentation/assets/chart_confusion.png" alt="Fusion confusion matrix on the 900 test scenarios. Rows are true classes; columns are predictions."><figcaption>Fusion confusion matrix on the 900 test scenarios. Rows are true classes; columns are predictions.</figcaption></figure>
+<p>The confusion matrix contains 668 correct decisions and 232 errors. The largest buckets are glass → normal (97), fire → normal (63), normal → fire (31), then glass → fire (18), fire → glass (12) and normal → glass (11). The 63 fire-to-normal misses are the most serious safety failure; the 31 normal-to-fire errors are the main cost to trust. The 97 glass-to-normal misses show how thin the audio-only lifeline is when the audio model is uncertain.</p>
+<h2>Robustness: the cost of noise</h2>
+<figure class="fig-92"><img src="../presentation/assets/chart_robustness.png" alt="Macro-F1 and false-alarm rate as modality dropout and false triggers increase together from 0% to 30%. The learned fusion degrades gracefully at first, then steeply; averaging is weak throughout."><figcaption>Macro-F1 and false-alarm rate as modality dropout and false triggers increase together from 0% to 30%. The learned fusion degrades gracefully at first, then steeply; averaging is weak throughout.</figcaption></figure>
+<table>
+<thead>
+<tr>
+  <th>Noise level (dropout = false triggers)</th>
+  <th>Logistic macro-F1</th>
+  <th>Logistic FAR</th>
+  <th>Average macro-F1</th>
+  <th>Average FAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0% (clean)</td>
+  <td>0.858</td>
+  <td>0.028</td>
+  <td>0.439</td>
+  <td>0.000</td>
+</tr>
+<tr>
+  <td>5%</td>
+  <td>0.805</td>
+  <td>0.114</td>
+  <td>0.416</td>
+  <td>0.003</td>
+</tr>
+<tr>
+  <td><strong>10% (operating point)</strong></td>
+  <td><strong>0.740</strong></td>
+  <td><strong>0.171</strong></td>
+  <td><strong>0.398</strong></td>
+  <td><strong>0.007</strong></td>
+</tr>
+<tr>
+  <td>20%</td>
+  <td>0.591</td>
+  <td>0.335</td>
+  <td>0.296</td>
+  <td>0.052</td>
+</tr>
+<tr>
+  <td>30%</td>
+  <td>0.431</td>
+  <td>0.808</td>
+  <td>0.236</td>
+  <td>0.035</td>
+</tr>
+</tbody>
+</table>
+<p>At the pre-registered 10% operating point, logistic fusion holds a 0.740 macro-F1 with a 17.1% false-alarm rate (the 900-scenario table reports 0.146 because robustness uses a separately seeded set). As noise increases, the learned combiner's advantage erodes: at 30% noise it falls to 0.431 macro-F1 and 80.8% FAR. The practical lesson is that fusion is a strong prior, not a substitute for clean sensors. A field deployment must monitor modality health and degrade to a safer, more conservative alert policy when signal quality drops.</p>
+<h1><span class="secnum">09</span><span>Error analysis: where it fails</span></h1>
+<p>The error breakdown is more useful than the aggregate score because it points to concrete engineering work.</p>
+<table>
+<thead>
+<tr>
+  <th>Error type</th>
+  <th>Count</th>
+  <th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Glass break → normal</td>
+  <td>97</td>
+  <td>Audio missed or was outvoted; video and sensors have no glass signal</td>
+</tr>
+<tr>
+  <td>Fire / smoke → normal</td>
+  <td>63</td>
+  <td>Dangerous miss; audio or sensors failed to confirm video evidence</td>
+</tr>
+<tr>
+  <td>Normal → fire / smoke</td>
+  <td>31</td>
+  <td>Main false-alarm bucket; costs user trust</td>
+</tr>
+<tr>
+  <td>Glass break → fire</td>
+  <td>18</td>
+  <td>Audio confusion between fire/alarm and glass categories</td>
+</tr>
+<tr>
+  <td>Fire / smoke → glass</td>
+  <td>12</td>
+  <td>Audio confuses glass with fire-related sounds</td>
+</tr>
+<tr>
+  <td>Normal → glass</td>
+  <td>11</td>
+  <td>Rare false alarm from an audio-only event</td>
+</tr>
+</tbody>
+</table>
+<p>The simulator's corruption flags add another lens. Among the 232 errors, the largest associated corruption counts were audio false triggers (57), audio dropped (56), video false triggers (45), video dropped (29), sensor false triggers (29) and sensor dropped (20). Note that these are <strong>error associations</strong>, not shares that sum to 232 — one scenario can carry several corruptions. They confirm the pattern: audio is the most critical and most fragile witness because it carries the exclusive glass signal; video false triggers and fire-to-normal misses are the next priorities.</p>
+<p>The audio model's errors also show category-level confusion: crackling fire and sirens were sometimes predicted as normal, and household sounds such as a clock tick or door knock occasionally triggered fire/glass. A larger, better-balanced audio set and explicit &quot;unknown/uncertain&quot; handling are natural next steps. On the video side, small smoke plumes and sunsets are known D-Fire failure modes; the FAST_MODE detector's 0.400 test mAP50 is the main limiting factor, not the fusion layer.</p>
+<h1><span class="secnum">10</span><span>Limitations and risks</span></h1>
+<p>We would rather state these plainly than discover them in a pilot.</p>
+<ol>
+<li><strong>Simulated alignment.</strong> Real rows, simulated incidents. The scenarios do not model causal timing (glass breaks, then a fire starts) or correlated failures; a shared power outage could take all three senses down together.</li>
+<li><strong>FAST_MODE model quality.</strong> The prototype trained YOLO on 800 images for 8 epochs at 416 px. Test mAP50 is 0.400. The full path (3,000 images, 20 epochs, 640 px) is coded but not yet reported; video-only errors would shrink with full training.</li>
+<li><strong>Voice and microphone reality.</strong> ESC-50 is clean, short, non-speech audio. A real kitchen has reverberation, overlapping speech, music and device-specific microphones. ESC-50 is also CC BY-NC 3.0, unsuitable for commercial launch without a licence or replacement dataset.</li>
+<li><strong>Sensor drift and data terms.</strong> The sensor model's validation-to-test drop (0.9998 to 0.899) and Gradient Boosting's collapse show how sensitive tabular models are to time shift. The dataset's licence is not clearly stated.</li>
+<li><strong>Glass break is audio-only and imperfect.</strong> Recall is 0.609; 97 glass scenarios were missed. One microphone is a single point of failure; multi-microphone fusion or a dedicated glass-break signal is future work.</li>
+<li><strong>False alarms.</strong> A 14.6% false-alarm rate at 10% noise is too high for a finished consumer product. Nuisance alarms are the fastest way to lose a household's trust.</li>
+<li><strong>Privacy and storage.</strong> Local inference reduces data movement, but the system still records annotated video. Consent, access control, encryption, retention limits and a clear &quot;delete evidence&quot; flow are mandatory before deployment. Optional encrypted backup appears only as a product hypothesis; it is not implemented in the prototype.</li>
+<li><strong>Not a certified safety device.</strong> The prototype does not replace smoke/fire alarms, emergency services or building codes. It is a research and product prototype that must be validated and certified appropriately before any life-safety claim.</li>
+<li><strong>Business numbers are hypotheses.</strong> Prices and segment choices are not validated by market research or revenue data. The pilot is designed to test them.</li>
+</ol>
+<h1><span class="secnum">11</span><span>From prototype to pilot: what comes next</span></h1>
+<p>The next phase is deliberately narrow. First, run the full D-Fire configuration and report video metrics alongside the FAST_MODE baseline; add probability calibration and operating-point tuning on validation data. Second, replace or license the audio corpus, add multi-microphone robustness and a conservative &quot;unknown audio&quot; state. Third, put the system in front of <strong>three installer pilots and 50–100 homes</strong> for eight to twelve weeks.</p>
+<p>Success in those pilots is not a bigger macro-F1 on a synthetic table. It is a measurable operating curve: <strong>missed fire events, false alarms per home per week, time-to-warning, audio/video dropout rate, sensor drift, and the number of alerts a household actually acts on</strong>. If the system cannot beat a conventional single-sense setup on nuisance alarms while preserving early warning, the product should change — not the metric. If it can, the evidence will be far stronger than any benchmark simulation.</p>
+<p>The ask is simple: three pilot partners willing to instrument real homes, and the time to turn a credible prototype into a trustworthy guardian.</p>
+<h1><span class="secnum">12</span><span>Reproducing the work</span></h1>
+<p>Everything needed to inspect or rerun the project is in the public repository: <code>https://github.com/Arkariss/smart-home-guardian</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Where to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Data preparation and training</td>
+  <td>Notebooks <code>00</code>–<code>04</code> (executed; outputs saved)</td>
+</tr>
+<tr>
+  <td>Shared inference and fusion code</td>
+  <td><code>src/</code> (<code>pipeline.py</code>, <code>fusion.py</code>, <code>video.py</code>, <code>audio.py</code>, <code>sensors.py</code>)</td>
+</tr>
+<tr>
+  <td>Interactive application</td>
+  <td><code>app.py</code> (Streamlit)</td>
+</tr>
+<tr>
+  <td>Measured tables and figures</td>
+  <td><code>results/</code> (CSV, JSON, PNG, <code>demo_output.mp4</code>)</td>
+</tr>
+<tr>
+  <td>English report and pitch deck</td>
+  <td><code>report/</code> and <code>presentation/</code></td>
+</tr>
+<tr>
+  <td>Setup and commands</td>
+  <td><code>README.md</code>, <code>requirements.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Environment.</strong> Python 3.12.2 on Windows 11; PyTorch 2.5.1+cu124; CUDA available on an NVIDIA GeForce RTX 3050 Laptop GPU (4.29 GB). Random seed 42. <code>FAST_MODE=True</code>: 800 / 200 / 200 D-Fire images, 8 YOLO epochs at 416 px, 8 audio CNN epochs. Fusion noise: dropout 0.10, false triggers 0.10; scenarios 500 / 600 / 900.</p>
+<p><strong>Commands.</strong></p>
+<pre><code class="language-bash">pip install -r requirements.txt
+streamlit run app.py          # interactive demo
+jupyter notebook notebooks/   # 00 -&gt; 04 in order
+</code></pre>
+<p>Set <code>SMART_FAST_MODE=0</code> for the full configuration; note that full training needs more GPU time and will overwrite the FAST_MODE artifacts, so keep a copy if you want to compare.</p>
+<p><strong>Verified demo.</strong> The smoke test processed <strong>12 frames</strong> of the 12-second held-out clip, recorded <strong>2 alerts</strong>, found audio and sensors available, and muxed warning and siren sounds into H.264/AAC with <code>mux_error = None</code>. State transitions were NORMAL → WARNING at <strong>5.0 s</strong> (beep, fused fire 0.518) and WARNING → CRITICAL at <strong>8.0 s</strong> (siren, fused fire 0.9324). The Streamlit app processed the same clip with its default stride of 3 (20 frames, 2 alerts) and produced the screenshot shown earlier. Demo frames were chosen illustratively from held-out test data by video score; they were never used for metrics or tuning.</p>
+<figure class="fig-70"><img src="../presentation/assets/demo_frame_fire.png" alt="A real frame from the recorded demo MP4 at 8.0 s: CRITICAL, fire_smoke, fused fire 0.93, with the detected region outlined."><figcaption>A real frame from the recorded demo MP4 at 8.0 s: CRITICAL, fire_smoke, fused fire 0.93, with the detected region outlined.</figcaption></figure>
+<h1><span class="secnum">A</span><span>Appendix: final exam checklist coverage</span></h1>
+<table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>Evidence in this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Real user and business problem</td>
+  <td>Problem analysis (Section 1), audience and business model (Section 3)</td>
+</tr>
+<tr>
+  <td>At least three independent input types</td>
+  <td>Video (D-Fire), non-speech audio (ESC-50), 13-channel IoT sensors</td>
+</tr>
+<tr>
+  <td>At least two different AI methods</td>
+  <td>YOLOv8n/s; MFCC+SVM vs log-mel CNN; RF vs GB; logistic vs average fusion</td>
+</tr>
+<tr>
+  <td>Integration of AI modules into one task</td>
+  <td>Shared three-class late fusion and one NORMAL/WARNING/CRITICAL pipeline</td>
+</tr>
+<tr>
+  <td>Own training or fine-tuning of at least one model</td>
+  <td>All six models trained or fine-tuned; notebooks 01–04</td>
+</tr>
+<tr>
+  <td>Compare at least two models/configurations by metrics</td>
+  <td>Validation/test tables for all modalities; fusion ablations; robustness curve</td>
+</tr>
+<tr>
+  <td>Multimodal vs single-modality comparison</td>
+  <td>Same 900 test scenarios: single modalities, pairwise and full fusion (Section 8)</td>
+</tr>
+<tr>
+  <td>Working application interface</td>
+  <td>Streamlit app with live alert banner, annotated video, event log, evidence MP4</td>
+</tr>
+<tr>
+  <td>Testing on new data</td>
+  <td>Untouched test splits, optional <code>data/external_test/</code>, 0–30% noise stress test</td>
+</tr>
+<tr>
+  <td>Error, limitation and risk analysis</td>
+  <td>Error buckets, corruption analysis, nine explicit limitations (Sections 9–10)</td>
+</tr>
+<tr>
+  <td>Target audience and business model</td>
+  <td>Three segments, four offers, pilot-led go-to-market, pricing marked as hypotheses</td>
+</tr>
+<tr>
+  <td>Source code, README, report, presentation</td>
+  <td>Public GitHub repository; <code>report/</code>; <code>presentation/Smart_Home_Guardian_Pitch_EN.pptx/.pdf</code></td>
+</tr>
+<tr>
+  <td>Hard constraint: no ChatGPT API / external AI API / LLM / speech-to-text</td>
+  <td>Fully local pipeline; 0 external AI APIs; no LLM; no Whisper or transcription</td>
+</tr>
+</tbody>
+</table>
+<p><em>Data credits: D-Fire (smoke/fire detection benchmark), ESC-50 (Piczak, CC BY-NC 3.0), and the Kaggle Smoke Detection IoT dataset. The Streamlit screenshot and demo frames are outputs of the project's own pipeline. All charts were generated from the saved measurements in <code>results/</code>.</em></p>
+</main></body></html>

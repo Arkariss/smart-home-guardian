@@ -1,32 +1,32 @@
 {
   "video": "E:\\OPENCODE\\smartHOMEguardian\\demo\\demo_fire.mp4",
-  "frames_processed": 20,
+  "frames_processed": 12,
   "duration_seconds": 12.0,
   "stopped": false,
   "alert_count": 2,
   "events": [
     {
-      "timestamp": 5.4,
+      "timestamp": 5.0,
       "from": "NORMAL",
       "to": "WARNING",
       "event": "fire_smoke",
-      "fused_fire": 0.4582
+      "fused_fire": 0.518
     },
     {
-      "timestamp": 8.4,
+      "timestamp": 8.0,
       "from": "WARNING",
       "to": "CRITICAL",
       "event": "fire_smoke",
-      "fused_fire": 0.9329
+      "fused_fire": 0.9324
     }
   ],
   "sound_events": [
     {
-      "timestamp": 5.4,
+      "timestamp": 5.0,
       "sound": "warning"
     },
     {
-      "timestamp": 8.4,
+      "timestamp": 8.0,
       "sound": "critical"
     }
   ],
