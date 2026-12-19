@@ -79,19 +79,50 @@ def _read_wav(path: Path) -> np.ndarray:
     return audio
 
 
-def mux_annotated_video(raw_video: Path, output_path: Path, sound_events: list[dict],
-                        duration: float) -> None:
-    """Encode H.264 and mux generated warning/siren sounds at measured alert times."""
-    sample_rate = 44100
-    soundtrack = np.zeros(max(1, int(duration * sample_rate)), dtype=np.float32)
+def _alert_sound(state: str, state_changed: bool, timestamp: float,
+                 last_sound_time: float, repeat_critical: bool = True) -> str | None:
+    """Return the alert to play, repeating the siren while CRITICAL persists."""
+    if state == "CRITICAL" and (state_changed or
+                                (repeat_critical and timestamp - last_sound_time >= 2.0)):
+        return "critical"
+    if state == "WARNING" and state_changed and timestamp - last_sound_time >= 3.0:
+        return "warning"
+    return None
+
+
+def _mix_soundtrack(original_audio: np.ndarray | None, original_rate: int,
+                    sound_events: list[dict], duration: float,
+                    sample_rate: int = 44100, original_gain: float = 0.75) -> np.ndarray:
+    """Mix the source audio with generated alert tones, then normalise peaks."""
+    total = max(1, int(duration * sample_rate))
+    soundtrack = np.zeros(total, dtype=np.float32)
+    if original_audio is not None and len(original_audio):
+        original = np.asarray(original_audio, dtype=np.float32).reshape(-1)
+        if original_rate != sample_rate:
+            original = librosa.resample(original, orig_sr=original_rate, target_sr=sample_rate)
+        length = min(total, len(original))
+        soundtrack[:length] = original[:length] * original_gain
     for event in sound_events:
         source = ASSETS_DIR / ("alert.wav" if event["sound"] == "critical" else "warning.wav")
         tone = _read_wav(source)
         start = int(event["timestamp"] * sample_rate)
-        end = min(len(soundtrack), start + len(tone))
+        if start >= total:
+            continue
+        end = min(total, start + len(tone))
         if end > start:
             soundtrack[start:end] += tone[:end - start]
-    soundtrack = np.clip(soundtrack, -0.95, 0.95)
+    peak = float(np.max(np.abs(soundtrack))) if soundtrack.size else 0.0
+    if peak > 0.98:
+        soundtrack *= 0.98 / peak
+    return np.clip(soundtrack, -0.98, 0.98)
+
+
+def mux_annotated_video(raw_video: Path, output_path: Path, sound_events: list[dict],
+                        duration: float, original_audio: np.ndarray | None = None,
+                        original_rate: int = SAMPLE_RATE) -> None:
+    """Encode H.264 and mux the source audio plus warning/siren sounds."""
+    sample_rate = 44100
+    soundtrack = _mix_soundtrack(original_audio, original_rate, sound_events, duration)
     audio_path = raw_video.with_suffix(".alerts.wav")
     sf.write(audio_path, soundtrack, sample_rate)
     command = [get_ffmpeg(), "-y", "-i", str(raw_video), "-i", str(audio_path),
@@ -143,7 +174,9 @@ class GuardianPipeline:
                   video_threshold: float = 0.45, audio_threshold: float = 0.55,
                   sensor_threshold: float = 0.55, frame_stride: int = 3,
                   smoothing_window: int = 5, realtime: bool = False,
-                  on_result=None, should_stop=None, max_frames: int | None = None) -> dict:
+                  on_result=None, should_stop=None, max_frames: int | None = None,
+                  extract_audio: bool = True, use_demo_sensors: bool = True,
+                  use_audio_for_fusion: bool = True) -> dict:
         """Process a video and optionally emit one UI-independent result per processed frame."""
         ensure_dirs()
         generate_alert_sounds()
@@ -156,17 +189,20 @@ class GuardianPipeline:
         frame_stride = max(1, int(frame_stride))
         smoothing_window = max(1, int(smoothing_window))
 
-        audio, audio_error = (None, None)
+        source_audio, audio_error = (None, None)
         if audio_path:
             try:
-                audio, _ = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)
+                source_audio, _ = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)
             except Exception as error:
                 audio_error = f"uploaded audio unreadable: {error}"
-        else:
-            audio, audio_error = _extract_video_audio(video_path, workspace)
+        elif extract_audio:
+            source_audio, audio_error = _extract_video_audio(video_path, workspace)
+        # Video-only mode keeps the original soundtrack in the output but ignores it for fusion.
+        audio = source_audio if use_audio_for_fusion else None
 
         active_sensor_csv = sensor_csv
-        if active_sensor_csv is None and (RESULTS_DIR / "demo_sensors.csv").exists():
+        if (active_sensor_csv is None and use_demo_sensors and
+                (RESULTS_DIR / "demo_sensors.csv").exists()):
             active_sensor_csv = RESULTS_DIR / "demo_sensors.csv"
         sensor_stream, sensor_error = None, None
         if active_sensor_csv:
@@ -261,13 +297,7 @@ class GuardianPipeline:
                         alert_count += 1
                     previous_state = state
 
-                # Siren on every CRITICAL entry, then repeat every 2 s while it persists.
-                if state == "CRITICAL":
-                    if state_changed or timestamp - last_sound_time >= 2.0:
-                        sound = "critical"
-                elif state_changed and state == "WARNING":
-                    if timestamp - last_sound_time >= 3.0:
-                        sound = "warning"
+                sound = _alert_sound(state, state_changed, timestamp, last_sound_time)
                 if sound:
                     sound_events.append({"timestamp": timestamp, "sound": sound})
                     last_sound_time = timestamp
@@ -300,17 +330,187 @@ class GuardianPipeline:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         mux_error = None
         try:
-            mux_annotated_video(raw_path, output_path, sound_events, duration)
+            mux_annotated_video(raw_path, output_path, sound_events, duration,
+                                original_audio=source_audio, original_rate=SAMPLE_RATE)
         except Exception as error:
             mux_error = str(error)
             shutil.copy2(raw_path, output_path)
-        summary = {"video": str(video_path), "frames_processed": processed,
+        summary = {"mode": "video", "video": str(video_path), "frames_processed": processed,
                    "duration_seconds": duration, "stopped": stopped, "alert_count": alert_count,
                    "events": events, "sound_events": sound_events, "output_path": str(output_path),
-                   "audio_available": audio is not None, "audio_error": audio_error,
+                   "audio_available": audio is not None,
+                   "source_audio_available": source_audio is not None, "audio_error": audio_error,
                    "sensor_available": sensor_stream is not None, "sensor_error": sensor_error,
                    "mux_error": mux_error, "selected_audio_model": self.audio.model_type,
                    "selected_sensor_model": self.sensor.model_type}
+        save_json(summary, RESULTS_DIR / "last_run_summary.json")
+        return summary
+
+    def run_audio(self, audio_path: str | Path, audio_threshold: float = 0.55,
+                  step_seconds: float = 0.5, realtime: bool = False,
+                  on_result=None, should_stop=None,
+                  output_path: str | Path = RESULTS_DIR / "audio_output.wav") -> dict:
+        """Classify a standalone audio file in sliding two-second windows."""
+        ensure_dirs()
+        generate_alert_sounds()
+        audio_path = Path(audio_path)
+        if not audio_path.exists():
+            raise FileNotFoundError(f"Audio not found: {audio_path}")
+        audio, _ = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)
+        if not len(audio):
+            raise ValueError("Audio file is empty")
+        duration = len(audio) / SAMPLE_RATE
+        window = 2.0
+        step = max(0.25, float(step_seconds))
+        starts = list(np.arange(0.0, max(0.0, duration - window) + 1e-9, step))
+        if not starts:
+            starts = [0.0]
+        if starts[-1] + window < duration - 1e-6:
+            starts.append(max(0.0, duration - window))
+
+        previous_state = "NORMAL"
+        last_sound_time = -1e9
+        sound_events, events = [], []
+        alert_count = 0
+        processed = 0
+        stopped = False
+        last_timestamp = 0.0
+        started_wall = time.perf_counter()
+        for start in starts:
+            if should_stop and should_stop():
+                stopped = True
+                break
+            timestamp = min(duration, float(start) + window)
+            if realtime:
+                delay = timestamp - (time.perf_counter() - started_wall)
+                if delay > 0:
+                    time.sleep(delay)
+            chunk = audio[int(start * SAMPLE_RATE):int((start + window) * SAMPLE_RATE)]
+            if not len(chunk):
+                break
+            probabilities = self.audio.predict_array(chunk, SAMPLE_RATE)
+            last_timestamp = timestamp
+            audio_fire = bool(probabilities[1] >= audio_threshold)
+            audio_glass = bool(probabilities[2] >= audio_threshold)
+            state = "CRITICAL" if (audio_fire or audio_glass) else "NORMAL"
+            event_label = "glass_break" if audio_glass else ("fire_smoke" if audio_fire else "normal")
+            state_changed = state != previous_state
+            if state_changed:
+                events.append({"timestamp": round(timestamp, 3), "from": previous_state,
+                               "to": state, "event": event_label,
+                               "fused_fire": round(float(probabilities[1]), 4)})
+                if state == "CRITICAL":
+                    alert_count += 1
+                previous_state = state
+            sound = _alert_sound(state, state_changed, timestamp, last_sound_time)
+            if sound:
+                sound_events.append({"timestamp": timestamp, "sound": sound})
+                last_sound_time = timestamp
+            processed += 1
+            if on_result:
+                on_result({
+                    "frame_rgb": None, "timestamp": timestamp, "state": state,
+                    "event": event_label, "video_probabilities": None,
+                    "audio_probabilities": probabilities.copy(),
+                    "sensor_probabilities": None,
+                    "fused_probabilities": probabilities.copy(), "fusion_method": "audio_only",
+                    "sound": sound, "alert_count": alert_count, "events": list(events),
+                    "progress": min(1.0, timestamp / duration) if duration else 1.0,
+                })
+
+        if processed == 0:
+            raise RuntimeError("No audio windows were processed")
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        mux_error = None
+        try:
+            soundtrack = _mix_soundtrack(audio, SAMPLE_RATE, sound_events, duration)
+            sf.write(output_path, soundtrack, 44100)
+        except Exception as error:
+            mux_error = str(error)
+            shutil.copy2(audio_path, output_path)
+        summary = {"mode": "audio", "audio": str(audio_path),
+                   "windows_processed": processed, "duration_seconds": duration,
+                   "stopped": stopped, "alert_count": alert_count, "events": events,
+                   "sound_events": sound_events, "output_path": str(output_path),
+                   "audio_available": True, "sensor_available": False,
+                   "mux_error": mux_error, "selected_audio_model": self.audio.model_type}
+        save_json(summary, RESULTS_DIR / "last_run_summary.json")
+        return summary
+
+    def run_sensors(self, sensor_csv: str | Path, sensor_threshold: float = 0.55,
+                    smoothing_window: int = 3, max_points: int = 600,
+                    realtime: bool = False, on_result=None, should_stop=None) -> dict:
+        """Scan a standalone sensor CSV; long recordings are thinned for the UI."""
+        ensure_dirs()
+        generate_alert_sounds()
+        stream = SensorStream(sensor_csv, self.sensor.features)
+        total_rows = len(stream.frame)
+        if total_rows == 0:
+            raise ValueError("Sensor CSV is empty")
+        step = max(1, int(np.ceil(total_rows / max(1, max_points))))
+        indices = list(range(0, total_rows, step))
+        if indices[-1] != total_rows - 1:
+            indices.append(total_rows - 1)
+        probabilities = self.sensor.predict_many(stream.frame.iloc[indices])
+        finite_times = stream.times[np.isfinite(stream.times)]
+        base_time = float(finite_times[0]) if len(finite_times) else 0.0
+        duration = float(finite_times[-1] - base_time) if len(finite_times) > 1 else 0.0
+        repeat_critical = duration <= 300.0
+
+        history = deque(maxlen=max(1, int(smoothing_window)))
+        previous_state = "NORMAL"
+        last_sound_time = -1e9
+        sound_events, events = [], []
+        alert_count = 0
+        stopped = False
+        started_wall = time.perf_counter()
+        for position, row_index in enumerate(indices):
+            if should_stop and should_stop():
+                stopped = True
+                break
+            raw_time = float(stream.times[row_index])
+            timestamp = raw_time - base_time if np.isfinite(raw_time) else float(row_index)
+            if realtime:
+                delay = timestamp - (time.perf_counter() - started_wall)
+                if delay > 0:
+                    time.sleep(delay)
+            history.append(float(probabilities[position][1]))
+            fire = float(np.mean(history))
+            sensor_probabilities = np.array([1.0 - fire, fire, 0.0], dtype=np.float32)
+            state = "CRITICAL" if fire >= sensor_threshold else "NORMAL"
+            event_label = "fire_smoke" if state == "CRITICAL" else "normal"
+            state_changed = state != previous_state
+            if state_changed:
+                events.append({"timestamp": round(timestamp, 3), "from": previous_state,
+                               "to": state, "event": event_label,
+                               "fused_fire": round(fire, 4)})
+                if state == "CRITICAL":
+                    alert_count += 1
+                previous_state = state
+            sound = _alert_sound(state, state_changed, timestamp, last_sound_time,
+                                 repeat_critical=repeat_critical)
+            if sound:
+                sound_events.append({"timestamp": timestamp, "sound": sound})
+                last_sound_time = timestamp
+            if on_result:
+                on_result({
+                    "frame_rgb": None, "timestamp": timestamp, "state": state,
+                    "event": event_label, "video_probabilities": None,
+                    "audio_probabilities": None,
+                    "sensor_probabilities": sensor_probabilities.copy(),
+                    "fused_probabilities": sensor_probabilities.copy(),
+                    "fusion_method": "sensor_only", "sound": sound,
+                    "alert_count": alert_count, "events": list(events),
+                    "progress": (position + 1) / len(indices),
+                })
+        summary = {"mode": "sensors", "sensor_csv": str(sensor_csv),
+                   "rows_processed": len(indices), "total_rows": total_rows,
+                   "duration_seconds": duration, "stopped": stopped,
+                   "alert_count": alert_count, "events": events,
+                   "sound_events": sound_events, "output_path": None,
+                   "audio_available": False, "sensor_available": True,
+                   "mux_error": None, "selected_sensor_model": self.sensor.model_type}
         save_json(summary, RESULTS_DIR / "last_run_summary.json")
         return summary
 

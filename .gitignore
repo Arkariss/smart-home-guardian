@@ -23,4 +23,5 @@ results/streamlit.err
 results/streamlit.pid
 results/streamlit_process.json
 results/active_video.json
+results/audio_output.wav
 .streamlit/
