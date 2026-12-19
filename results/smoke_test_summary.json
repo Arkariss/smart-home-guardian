@@ -28,6 +28,10 @@
     {
       "timestamp": 8.0,
       "sound": "critical"
+    },
+    {
+      "timestamp": 10.0,
+      "sound": "critical"
     }
   ],
   "output_path": "E:\\OPENCODE\\smartHOMEguardian\\results\\demo_output.mp4",

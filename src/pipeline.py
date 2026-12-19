@@ -252,19 +252,25 @@ class GuardianPipeline:
                 event_label = "glass_break" if audio_glass and not video_fire_hit else CLASSES[int(np.argmax(fused))]
 
                 sound = None
-                if state != previous_state:
+                state_changed = state != previous_state
+                if state_changed:
                     events.append({"timestamp": round(timestamp, 3), "from": previous_state,
                                    "to": state, "event": event_label,
                                    "fused_fire": round(float(fused[1]), 4)})
                     if state in {"WARNING", "CRITICAL"}:
                         alert_count += 1
-                    desired_sound = "critical" if state == "CRITICAL" else ("warning" if state == "WARNING" else None)
-                    cooldown = 2.0 if desired_sound == "critical" else 3.0
-                    if desired_sound and timestamp - last_sound_time >= cooldown:
-                        sound = desired_sound
-                        sound_events.append({"timestamp": timestamp, "sound": desired_sound})
-                        last_sound_time = timestamp
                     previous_state = state
+
+                # Siren on every CRITICAL entry, then repeat every 2 s while it persists.
+                if state == "CRITICAL":
+                    if state_changed or timestamp - last_sound_time >= 2.0:
+                        sound = "critical"
+                elif state_changed and state == "WARNING":
+                    if timestamp - last_sound_time >= 3.0:
+                        sound = "warning"
+                if sound:
+                    sound_events.append({"timestamp": timestamp, "sound": sound})
+                    last_sound_time = timestamp
 
                 annotated = prediction["annotated_frame"]
                 color = {"NORMAL": (50, 160, 60), "WARNING": (0, 140, 240), "CRITICAL": (35, 35, 210)}[state]

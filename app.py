@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import time
 from pathlib import Path
 
 import numpy as np
@@ -39,9 +40,12 @@ def play_sound(kind: str = "critical") -> None:
         st.warning("Звуковые файлы ещё не созданы. Запустите ноутбук 04.")
         return
     encoded = base64.b64encode(path.read_bytes()).decode()
+    # Unique attribute forces the iframe to reload, so the same alert plays again.
+    nonce = time.time_ns()
     try:
         components.html(
-            f'<audio autoplay><source src="data:audio/wav;base64,{encoded}" type="audio/wav"></audio>',
+            f'<audio autoplay data-nonce="{nonce}">'
+            f'<source src="data:audio/wav;base64,{encoded}" type="audio/wav"></audio>',
             height=0,
         )
     except Exception:

@@ -1,5 +1,5 @@
 {
-  "video": "E:\\OPENCODE\\smartHOMEguardian\\demo\\demo_fire.mp4",
+  "video": "demo\\demo_fire.mp4",
   "frames_processed": 12,
   "duration_seconds": 12.0,
   "stopped": false,
@@ -28,9 +28,13 @@
     {
       "timestamp": 8.0,
       "sound": "critical"
+    },
+    {
+      "timestamp": 10.0,
+      "sound": "critical"
     }
   ],
-  "output_path": "E:\\OPENCODE\\smartHOMEguardian\\results\\demo_output.mp4",
+  "output_path": "results\\demo_output.mp4",
   "audio_available": true,
   "audio_error": null,
   "sensor_available": true,
