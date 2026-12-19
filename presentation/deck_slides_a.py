@@ -129,7 +129,7 @@ def slide_solution(prs):
 
 Point across the flow: “Three very different models each produce the same thing — a three-class probability vector over normal, fire-smoke, and glass-break. Our late-fusion layer combines those nine numbers into one decision.”
 
-“The product behaviour is deliberately simple: a normal state stays quiet; video-only fire raises WARNING with a beep; if audio or sensors confirm, it escalates to CRITICAL with a siren. Every run produces an annotated H.264/AAC video with the sounds muxed in, plus a live Streamlit UI. Everything runs on the local machine: no cloud, no LLM, no speech-to-text.”
+“The product behaviour is deliberately simple: a normal state stays quiet; unconfirmed video fire raises WARNING with a beep; if audio or sensors confirm, it escalates to CRITICAL with a siren. Each sense can also run standalone in the app: audio-only fire or glass break raises CRITICAL with the siren, and a standalone sensor CSV raises CRITICAL too. The original soundtrack of the source video or audio plays alongside the analysis and is preserved in the saved output, mixed with the alert tones. Everything runs on the local machine: no cloud, no LLM, no speech-to-text.”
 """)
     # Layer 1: three modality cards
     mods = [
@@ -162,7 +162,7 @@ Point across the flow: “Three very different models each produce the same thin
     add_text(slide, 0.90, 4.45, 4.0, 0.2, "DECISION STATES", size=8.2, color=MUTED, bold=True, tracking=1.2)
     states = [
         (0.90, 1.65, "NORMAL", "#E4F5F1", "#0A6E5E", "quiet", MUTED),
-        (3.07, 1.85, "WARNING", "#FEF3D9", "#946200", "beep · video-only fire", "#8A6A22"),
+        (3.07, 1.85, "WARNING", "#FEF3D9", "#946200", "beep · unconfirmed fire", "#8A6A22"),
         (5.44, 2.55, "CRITICAL", EMBER, WHITE, "siren · audio or sensor confirms", "#B23A17"),
     ]
     for sx, sw, label, fill, color, sub, subcolor in states:
@@ -179,14 +179,14 @@ Point across the flow: “Three very different models each produce the same thin
     add_text(slide, 8.66, 4.68, 3.8, 0.24, "Streamlit live UI + saved evidence", size=10.6,
              color=DARK_TEXT, bold=True)
     add_text(slide, 8.66, 4.96, 3.8, 0.58,
-             "Colored alert banner · live chart · event log · annotated H.264/AAC MP4 with beep + siren.",
+             "Colored alert banner · live chart · event log · 4 modes: fused or single-sense · H.264/AAC MP4 keeps original audio + beep + siren.",
              size=8.8, color=DARK_MUTED, line_spacing=1.08)
 
     # Bottom value pills
     values = [
         ("Local-only inference — no cloud, LLM, or STT", TEAL),
         ("Graceful fallback when a sense drops out", AMBER),
-        ("H.264/AAC evidence with audible alerts", EMBER),
+        ("H.264/AAC evidence: original audio + alerts", EMBER),
     ]
     for i, (txt, color) in enumerate(values):
         x = 0.62 + i * 4.12
@@ -347,7 +347,7 @@ def slide_architecture(prs):
 
 “All three vectors meet in late fusion — a logistic regression trained only on validation scenarios. If one modality is missing, the app falls back to the average of whatever is available.”
 
-“On top sits the decision layer: thresholds, temporal smoothing, the warning/critical state machine, alert sounds, and the annotated H.264/AAC evidence file. The Streamlit UI is just another caller of the same pipeline — notebooks, evaluation, and app all use `src/`, so there is no train-serve drift.”
+“On top sits the decision layer: thresholds, temporal smoothing, the warning/critical state machine, alert sounds, and the annotated H.264/AAC evidence file. The same state machine runs each sense standalone in the app — Multimodal, Video, Audio, or Sensors — and the original source audio plays alongside analysis and stays in the saved output. The Streamlit UI is just another caller of the same pipeline — notebooks, evaluation, and app all use `src/`, so there is no train-serve drift.”
 
 “And the boundary: zero external AI APIs, zero speech-to-text, zero cloud calls — everything is local and reproducible.”
 """)
@@ -405,7 +405,7 @@ def slide_architecture(prs):
     add_text(slide, 9.46, 4.83, 3.05, 0.26, "NORMAL → WARNING → CRITICAL", size=10.4,
              color=DARK_TEXT, bold=True)
     add_text(slide, 9.46, 5.13, 3.04, 0.72,
-             "Thresholds + smoothing · alert sounds · annotated H.264/AAC MP4 · Streamlit live UI.",
+             "Thresholds + smoothing · alert sounds · 4 modes (fused or single-sense) · original audio + H.264/AAC · Streamlit UI.",
              size=8.6, color=DARK_MUTED, line_spacing=1.10)
 
     # bottom strip

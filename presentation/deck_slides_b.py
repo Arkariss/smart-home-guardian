@@ -142,20 +142,22 @@ def slide_demo(prs):
         eyebrow="07 / LIVE DEMO",
         time_label="3:00",
         title="From quiet room to siren in eight seconds.",
-        lede="The real Streamlit app running the local pipeline on a 12-second held-out clip: 12 frames processed, 2 alerts, annotated MP4 with sound.",
+        lede="The real Streamlit app running the local pipeline on a 12-second held-out clip: Multimodal mode, 12 frames, 2 alerts, annotated MP4 with original audio + alerts. Video, Audio, and Sensors modes run each sense alone.",
         notes_title="Live Demo — 3:00",
         notes="""
-Timing: about 30 seconds setup, 60 seconds run, 30 seconds evidence, 60 seconds narration and bridge — 3 minutes total.
+Timing: about 30 seconds setup, 60 seconds run, 30 seconds evidence, 20 seconds optional single-sense check, 40 seconds narration and bridge — 3 minutes total.
 
-“I will run the exact command from the README: streamlit run app.py. The sidebar is already configured for the demo clip, stride 5, smoothing 3, and the sensor/audio panels are available. The clip is 12 seconds, 960 by 540, built from held-out test frames selected only by video score — never for metrics or tuning.”
+“I will run the exact command from the README: streamlit run app.py. The sidebar has four analysis modes: Multimodal, Video, Audio, and Sensors. I keep the default Multimodal, choose demo/demo_fire.mp4, and set stride 5 and smoothing 3 to match the saved evidence. The original video plays with its own sound while the pipeline analyzes it. The clip is 12 seconds, 960 by 540, built from held-out test frames selected only by video score — never for metrics or tuning.”
 
-Run it. “At the start the state is NORMAL. Around five seconds the detector sees fire and smoke; video-only evidence raises WARNING and plays the warning beep — fused fire probability 0.518. Nothing is confirmed by audio or sensors yet, so it does not scream. Around eight seconds the audio and sensor evidence arrives; the fused fire probability jumps to 0.932 and the state escalates to CRITICAL with the siren. The event log records both transitions.”
+Run it. “At the start the state is NORMAL. Around five seconds the detector sees fire and smoke; unconfirmed video evidence raises WARNING and plays the warning beep — fused fire probability 0.518. Nothing is confirmed by audio or sensors yet, so it does not scream. Around eight seconds the audio and sensor evidence arrives; the fused fire probability jumps to 0.932 and the state escalates to CRITICAL with the siren. The event log records both transitions, and the siren repeats every two seconds while CRITICAL persists.”
 
-Open the saved evidence: “Every run writes an annotated H.264/AAC MP4 with the alerts muxed in — that is results/demo_output.mp4. You can see the bounding boxes, the alert banner, and the timeline. The smoke test recorded 12 frames, 2 alerts, audio and sensors available, mux_error = None.”
+Open the saved evidence: “Every Multimodal or Video run writes an annotated H.264/AAC MP4 with the original audio kept and the alert tones mixed in — that is results/demo_output.mp4. You can see the bounding boxes, the alert banner, and the timeline. The smoke test recorded 12 frames, 2 alerts, audio and sensors available, mux_error = None.”
+
+Optional single-sense check: “The same app can isolate one sense. Audio mode on an ESC-50 siren clip detected CRITICAL at 2.0 s, played the original clip alongside the analysis, and saved a WAV with the clip plus siren. Sensors mode on the demo CSV detects CRITICAL at 10.0 s from the 13 sensor channels. Video mode alone stays at WARNING because no second sense confirms the fire.”
 
 Fallback: if the live app is slow or the room network blocks localhost, play results/demo_output.mp4 and show results/app_screenshot.png. Do not restart the app mid-demo; point to the saved MP4 and continue.
 
-Then bridge: “That is the product loop: three senses, one state machine, one evidence file — all local.”
+Then bridge: “That is the product loop: three senses, four ways to run them, one state machine, one evidence file — all local.”
 
 """
     )
@@ -171,7 +173,7 @@ Then bridge: “That is the product loop: three senses, one state machine, one e
              "12 frames processed  ·  alerts = 2  ·  NORMAL → WARNING @ 5.0 s  →  CRITICAL @ 8.0 s",
              size=8.1, color=DARK_TEXT, bold=True)
     add_text(slide, 0.90, 6.36, 6.88, 0.2,
-             "H.264/AAC with warning beep + siren  ·  mux_error = None  ·  Streamlit + local pipeline",
+             "H.264/AAC keeps original audio + warning beep + siren  ·  mux_error = None  ·  Streamlit + local pipeline",
              size=7.3, color=DARK_MUTED)
 
     # Right: run of show
@@ -179,14 +181,15 @@ Then bridge: “That is the product loop: three senses, one state machine, one e
     add_text(slide, 8.58, 2.14, 3.8, 0.2, "RUN OF SHOW  ·  3:00", size=7.8, color=EMBER, bold=True, tracking=1.1)
     steps = [
         ("0:00", "Launch app", "streamlit run app.py"),
-        ("0:20", "Start demo clip", "12 s clip · stride 5 · smooth 3"),
+        ("0:20", "Start demo clip", "Multimodal · stride 5 · smooth 3"),
         ("0:35", "WARNING at 5.0 s", "beep · fused_fire 0.518"),
         ("0:50", "CRITICAL at 8.0 s", "siren · fused_fire 0.932"),
-        ("1:20", "Show evidence MP4", "bounding boxes + event log"),
-        ("1:50", "Bridge to close", "what the product proves"),
+        ("1:20", "Show evidence MP4", "original audio + boxes + log"),
+        ("1:50", "Optional single-sense", "Audio / Sensors / Video"),
+        ("2:10", "Bridge to close", "what the product proves"),
     ]
     for i, (t, head, sub) in enumerate(steps):
-        yy = 2.44 + i * 0.345
+        yy = 2.44 + i * 0.30
         add_text(slide, 8.58, yy, 0.52, 0.2, t, size=8.3, color=EMBER, bold=True)
         add_text(slide, 9.16, yy, 1.72, 0.2, head, size=8.4, color=INK, bold=True)
         add_text(slide, 10.86, yy, 1.70, 0.2, sub, size=7.0, color=MUTED)
@@ -270,7 +273,7 @@ def slide_checklist(prs):
         notes="""
 Use this slide only if asked how the project meets the exam checklist. Read one or two rows, not all twelve.
 
-“Each requirement is backed by something in the repo: three datasets and three input types, six trained models with two compared per modality, single-vs-multimodal ablation on the same 900 test scenarios, held-out test plus supported external_test uploads, a running Streamlit app, and explicit error and licence analysis. And the constraint: no ChatGPT API, no LLM, no speech-to-text — everything is local.”
+“Each requirement is backed by something in the repo: three datasets and three input types, six trained models with two compared per modality, single-vs-multimodal ablation on the same 900 test scenarios, held-out test plus supported external_test uploads, a running Streamlit app with four analysis modes, and explicit error and licence analysis. And the constraint: no ChatGPT API, no LLM, no speech-to-text — everything is local.”
 
 """
     )
@@ -283,7 +286,7 @@ Use this slide only if asked how the project meets the exam checklist. Read one 
         ("Own training / fine-tuning", "All 6 models trained or fine-tuned; notebooks 01–04"),
         ("≥2 models compared by metrics", "Val + test tables for every modality (slide 7, results/*.csv)"),
         ("Multimodal vs single baseline", "900-scenario fusion ablation (slides 9, 15)"),
-        ("Working application interface", "Streamlit app + annotated H.264/AAC evidence (slides 1, 11)"),
+        ("Working application interface", "Streamlit app · 4 modes (fused or single-sense) · H.264/AAC evidence (slides 1, 11)"),
         ("Testing on new data", "Untouched test splits + data/external_test/ + noise stress"),
         ("Error, limitation & risk analysis", "Error buckets, robustness curve, licence & drift risks (slide 10)"),
         ("Target audience & business model", "B2C / B2B / OEM, pricing hypotheses, GTM (slide 4)"),
@@ -325,6 +328,7 @@ Q: Why logistic regression? — It is nine inputs to three classes, easy to insp
 Q: Is 74% good enough? — For a FAST_MODE prototype with simulated alignment, it is a credible signal that fusion works; it is not a launch metric. We need field pilots and full training before claiming reliability.
 Q: Biggest risk? — Dangerous misses: 63 fire cases predicted normal, and glass→normal 97. Higher fire recall and a dedicated glass-break signal are next.
 Q: Is it private? — Yes: no cloud call, no API key, no audio leaves the machine; the optional backup is not implemented in the prototype.
+Q: Can it run on a single sense? — Yes: Multimodal, Video, Audio, and Sensors modes share one state machine. Audio-only or sensor-only fire raises CRITICAL; video-only alone stops at WARNING, and the source audio is preserved in the output.
 Q: Why D-Fire FAST_MODE? — Laptop GPU budget. Full mode is already coded: 3,000 images, 20 epochs, 640 px; we will report both.
 Q: What about ESC-50's licence? — Non-commercial. Commercial launch requires licensed or collected audio.
 Q: What is the business model? — Software-only retrofit; free core, paid Pro/Properties hypotheses, OEM licensing; validate in 3 installer pilots.
@@ -339,7 +343,7 @@ Q: What would you do with funding? — One engineer-month for full D-Fire, a lic
         ("Is 0.742 good enough?", "It is a FAST_MODE prototype result on simulated alignment — evidence the fusion works, not a launch claim.", TEAL),
         ("What is the biggest risk?", "Dangerous misses: 63 fire→normal and 97 glass→normal. Field reliability needs full training and pilots.", "#2F6FD6"),
         ("Is it really private?", "Yes. No cloud call, no API key, no LLM, no speech-to-text; audio and video stay on the local machine.", TEAL),
-        ("Why is audio strongest?", "Clean non-speech ESC-50 classes; MFCC + RBF SVM beat a small CNN on 336 training clips (0.760 vs 0.645 test).", AMBER),
+        ("Can one sense run on its own?", "Yes. Multimodal, Video, Audio and Sensors modes share one state machine. Audio- or sensor-only fire raises CRITICAL; video alone stops at WARNING. Original audio is kept.", AMBER),
         ("What about the data licences?", "D-Fire core CC0, ESC-50 CC BY-NC 3.0 (non-commercial), sensor terms unclear. Commercial use needs licensed audio.", EMBER),
         ("What would you do next?", "Full D-Fire (3,000 imgs, 20 epochs, 640 px), licensed audio, 50–100 home pilot, then OEM conversations.", "#2F6FD6"),
     ]
